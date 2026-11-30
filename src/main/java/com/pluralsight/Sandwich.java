@@ -23,8 +23,7 @@ public class Sandwich {
     }
 
     public double getPrice() {
-        // TODO 1: get the bread price for this size
-        // TODO 2: loop through toppings and add each one's cost
+
         return 0;
     }
 
