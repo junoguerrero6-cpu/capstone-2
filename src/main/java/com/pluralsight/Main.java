@@ -3,7 +3,8 @@ package com.pluralsight;
 public class Main {
     public static void main(String[] args) {
         Application app = new Application();
-        System.out.println("""   _________    ________      ___  __        _______            ________
+        System.out.println(""" 
+                  _________    ________      ___  __        _______            ________
                 |\\___   ___\\ |\\   __  \\    |\\  \\|\\  \\     |\\  ___ \\          |\\   __  \\
                 \\|___ \\  \\_| \\ \\  \\|\\  \\   \\ \\  \\/  /|_   \\ \\   __/|         \\ \\  \\|\\  \\
                      \\ \\  \\   \\ \\   __  \\   \\ \\   ___  \\   \\ \\  \\_|/__        \\ \\   __  \\
