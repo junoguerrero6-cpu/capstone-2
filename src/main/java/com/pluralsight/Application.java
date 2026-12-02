@@ -5,7 +5,7 @@ import java.util.Scanner;
 
 public class Application {
     public Scanner scanner = new Scanner(System.in);
-    OrderFileManager OFM = new OrderFileManager();
+
 
     public void homeScreen() {
         int option;
@@ -29,13 +29,14 @@ public class Application {
         } while (option != 0);
 
     }
+
     private void displayHomeScreen() { //Display Home screen options
         System.out.println(""" 
-                                                        ====================Menu Options=====================
-                                                                          [1] - New Order
-                                                                          [0] - Exit
-                                                                         Enter your option: 
-                               """);
+                                         ====================Menu Options=====================
+                                                           [1] - New Order
+                                                           [0] - Exit
+                                                          Enter your option: 
+                """);
     }
 
     private void orderScreen() {
@@ -73,28 +74,28 @@ public class Application {
 
     private void displayOrderScreen() {
         System.out.println("""
-                 
-                                 ====================Order Screen=====================
-                                                  [1] - Add Sandwich
-                                                  [2] - Add Drink
-                                                  [3] - Add Chip
-                                                  [4] - Checkout
-                                                  [0] - Cancel Order
-                                                 Enter your option:
-        """);
+                
+                                         ====================Order Screen=====================
+                                                          [1] - Add Sandwich
+                                                          [2] - Add Drink
+                                                          [3] - Add Chip
+                                                          [4] - Checkout
+                                                          [0] - Cancel Order
+                                                         Enter your option:
+                """);
     }
 
     private void addSandwich(Order order) {
         //displays the bread choices and allows the user to select an option
         System.out.println("""
-                                     =============Creating Sandwich============
-                                                 Select your bread:
-                                     [1] - White                      [3] - Rye
-                                     [2] - Wheat                      [4] - Wrap
-        
-                                                 Enter your choice: 
-                     
-        """);
+                                             =============Creating Sandwich============
+                                                         Select your bread:
+                                             [1] - White                      [3] - Rye
+                                             [2] - Wheat                      [4] - Wrap
+                
+                                                         Enter your choice: 
+                
+                """);
         int breadChoice = scanner.nextInt();
         scanner.nextLine();
 
@@ -113,7 +114,7 @@ public class Application {
                                                            [1] - 4 inch
                                                            [2] - 8 inch
                                                            [3] - 12 inch
-                     
+                
                                                         Enter your choice: 
                 """);
         int sandwichChoice = scanner.nextInt();
@@ -128,7 +129,8 @@ public class Application {
         }
 
         //display the list of toppings
-        System.out.println(toppingMenu);;
+        System.out.println(toppingMenu);
+        ;
         //allow the user to enter their toppings of choice and parses them by comma
         System.out.println("Select toppings (separate with comma, e.g., Lettuce, Extra meat, Provolone): ");
         String toppingsInput = scanner.nextLine();
@@ -206,30 +208,30 @@ public class Application {
     }
 
     String toppingMenu = """
-                    
-                       ---------------Meats------------------
-                        - Steak             - Chicken
-                        - Ham               - Bacon
-                        - Salami            - Extra Meat
-                        - Roast Beef
-                       ---------------Cheese------------------
-                        - American          - Swiss
-                        - Provolone         - Extra Cheese
-                        - Cheddar
-                        -----------Other Toppings-------------
-                        - Lettuce           - Cucumbers
-                        - Peppers           - Pickles
-                        - Onion             - Guacamole
-                        - Tomatoes          - Mushrooms
-                        - Jalapenos
-                        --------------Sauces------------------
-                        - Mayo              - Ranch
-                        - Mustard           - Thousand Islands
-                        - Ketchup           - Vinaigrette
-                        ---------------Sides------------------
-                        - Au Jus            - Sauce
-                        
-                    """;
+            
+               ---------------Meats------------------
+                - Steak             - Chicken
+                - Ham               - Bacon
+                - Salami            - Extra Meat
+                - Roast Beef
+               ---------------Cheese------------------
+                - American          - Swiss
+                - Provolone         - Extra Cheese
+                - Cheddar
+                -----------Other Toppings-------------
+                - Lettuce           - Cucumbers
+                - Peppers           - Pickles
+                - Onion             - Guacamole
+                - Tomatoes          - Mushrooms
+                - Jalapenos
+                --------------Sauces------------------
+                - Mayo              - Ranch
+                - Mustard           - Thousand Islands
+                - Ketchup           - Vinaigrette
+                ---------------Sides------------------
+                - Au Jus            - Sauce
+            
+            """;
 
     private Topping isToppingValid(String toppingName) {
         // checks if the toppings entered match the topping options if it does it returns the selected topping
@@ -242,3 +244,4 @@ public class Application {
         }
         return topping;
     }
+}
