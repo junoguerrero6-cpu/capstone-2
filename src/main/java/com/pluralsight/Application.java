@@ -5,7 +5,7 @@ import java.util.Scanner;
 
 public class Application {
     public Scanner scanner = new Scanner(System.in);
-
+    OrderFileManager OFM = new OrderFileManager();
 
     public void homeScreen() {
         int option;
@@ -20,7 +20,7 @@ public class Application {
                     orderScreen();
                     break;
                 case 0:
-                    System.out.println("Thank you for using DELI-cious Deli. Goodbye!");
+                    System.out.println("Thank you for using TAKE A BYTE. Goodbye!");
                     break;
                 default:
                     System.out.println("Invalid option. Please try again.");

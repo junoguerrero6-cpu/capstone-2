@@ -6,6 +6,8 @@ public class Chip {
     //set price for all chips
     private double price = 1.50;
 
+
+
     public void Chip(String type) {
         if (type.equals("Regular")){
             this.type = ChipType.REGULAR;

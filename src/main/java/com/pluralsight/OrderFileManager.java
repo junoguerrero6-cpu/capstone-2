@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-public class OrderRecepitManager {
+public class OrderFileManager {
     public String finalReceipt;
 
     public void generateReceipt(Order order) {
