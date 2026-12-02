@@ -6,6 +6,8 @@ public class Chip {
     //set price for all chips
     private double price = 1.50;
 
+    public Chip(String name) {
+    }
 
 
     public void Chip(String type) {
