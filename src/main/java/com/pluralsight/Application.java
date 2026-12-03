@@ -86,77 +86,67 @@ public class Application {
     }
 
     private void addSandwich(Order order) {
-        //displays the bread choices and allows the user to select an option
         System.out.println("""
-                                             =============Creating Sandwich============
-                                                         Select your bread:
-                                             [1] - White                      [3] - Rye
-                                             [2] - Wheat                      [4] - Wrap
-                
-                                                         Enter your choice: 
-                
+                =============Creating Sandwich============
+                Select your bread:
+                [1] - White      [3] - Rye
+                [2] - Wheat      [4] - Wrap
+                Enter your choice:
                 """);
-        int breadChoice = scanner.nextInt();
-        scanner.nextLine();
+        Bread bread = switch (readChoice(1, 4)) {
+            case 1 -> Bread.WHITE;
+            case 2 -> Bread.WHEAT;
+            case 3 -> Bread.RYE;
+            default -> Bread.WRAP;
+        };
 
-        Bread bread = null;
-        switch (breadChoice) {
-            case 1 -> bread = Bread.WHITE;
-            case 2 -> bread = Bread.WHEAT;
-            case 3 -> bread = Bread.RYE;
-            case 4 -> bread = Bread.WRAP;
-            default -> System.out.println("Invalid bread choice. Please try again");
-        }
-
-        //displays the sandwich size choices and allows the user to select an option
         System.out.println("""
-                                             ======== Select your sandwich size =======
-                                                           [1] - 4 inch
-                                                           [2] - 8 inch
-                                                           [3] - 12 inch
-                
-                                                        Enter your choice: 
+                ======== Select your sandwich size =======
+                [1] - 4 inch
+                [2] - 8 inch
+                [3] - 12 inch
+                Enter your choice:
                 """);
-        int sandwichChoice = scanner.nextInt();
-        scanner.nextLine();
-
         Sandwich customizedSandwich = new Sandwich(bread);
-        switch (sandwichChoice) {
-            case 1 -> customizedSandwich.setSandwichSize(SandwichSize.FOUR_IN);
-            case 2 -> customizedSandwich.setSandwichSize(SandwichSize.EIGHT_IN);
-            case 3 -> customizedSandwich.setSandwichSize(SandwichSize.TWELVE_IN);
-            default -> System.out.println("Invalid bread choice. Please try again");
-        }
+        customizedSandwich.setSandwichSize(switch (readChoice(1, 3)) {
+            case 1 -> SandwichSize.FOUR_IN;
+            case 2 -> SandwichSize.EIGHT_IN;
+            default -> SandwichSize.TWELVE_IN;
+        });
 
-        //display the list of toppings
         System.out.println(toppingMenu);
-        ;
-        //allow the user to enter their toppings of choice and parses them by comma
         System.out.println("Select toppings (separate with comma, e.g., Lettuce, Extra meat, Provolone): ");
         String toppingsInput = scanner.nextLine();
-        String[] toppingsArray = toppingsInput.split(",");
 
-        for (String topping : toppingsArray) {
+        for (String topping : toppingsInput.split(",")) {
             Topping t = isToppingValid(topping.trim());
             if (t != null) {
                 customizedSandwich.addTopping(t);
             }
         }
-        //prompts for the toasted options and add the sandwich to the order
-        System.out.println("Would you like yur sandwich toasted? (yes/no)");
-        System.out.print("Enter your choice: ");
-        String toastedChoice = scanner.nextLine();
 
-        if (toastedChoice.equalsIgnoreCase("Yes")) {
-            customizedSandwich.setToasted(true);
-        } else {
-            customizedSandwich.setToasted(false);
-        }
+        System.out.println("Would you like your sandwich toasted? (yes/no)");
+        System.out.print("Enter your choice: ");
+        customizedSandwich.setToasted(scanner.nextLine().trim().equalsIgnoreCase("yes"));
 
         order.addSandwich(customizedSandwich);
-        System.out.println("The sandwich below has been added to your order:\n" + customizedSandwich.toString());
+        System.out.println("The sandwich below has been added to your order:\n" + customizedSandwich);
     }
 
+    private int readChoice(int min, int max) {
+        while (true) {
+            String input = scanner.nextLine().trim();
+            if (input.isEmpty()) continue; // skips a leftover Enter
+
+            try {
+                int choice = Integer.parseInt(input);
+                if (choice >= min && choice <= max) return choice;
+            } catch (NumberFormatException e) {
+                // not a number, so fall through to the message
+            }
+            System.out.println("Please enter a number from " + min + " to " + max + ":");
+        }
+    }
 
     private void addDrink(Order order) {
         DrinksMenu.runDrinkMenu(order);
