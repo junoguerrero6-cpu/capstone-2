@@ -45,6 +45,7 @@ public class OrderFileManager {
     public void createReceipt() {
         String fileName = generateFileName();
         String folderPath = "Receipts";
+        new File(folderPath).mkdirs();
         String filePath = folderPath + File.separator + fileName;
 
         try {
@@ -64,7 +65,7 @@ public class OrderFileManager {
 
     private String generateFileName() {
         LocalDateTime now = LocalDateTime.now();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd-hhmmss");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
         String timestamp = now.format(formatter);
         return timestamp + ".txt";
     }
