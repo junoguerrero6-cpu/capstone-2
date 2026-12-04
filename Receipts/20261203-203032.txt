@@ -1,0 +1,16 @@
+Custom Sandwich 1:
+Bread: RYE
+Size: EIGHT_IN
+Toppings:
+- Steak
+- Swiss
+- Lettuce
+- Mayo
+- Au Jus
+Toasted: Yes
+Price: $10.5
+
+
+null Chips  $1.5
+
+Total Cost: $12.0
