@@ -53,10 +53,6 @@ public class OrderFileManager {
             writer.write(finalReceipt);
             writer.close();
 
-            // Write the receipt to the file
-            FileWriter fileWriter = new FileWriter(filePath);
-            fileWriter.write(finalReceipt);
-            fileWriter.close();
             System.out.println("Receipt created: " + fileName);
         } catch (IOException e) {
             System.out.println("Error creating receipt: " + fileName);
