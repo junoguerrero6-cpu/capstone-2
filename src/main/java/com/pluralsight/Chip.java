@@ -11,9 +11,9 @@ public class Chip {
 
 
     public void Chip(String type) {
-        if (type.equals("Regular")){
+        if (type.equals("Regular")) {
             this.type = ChipType.REGULAR;
-        } else if (type.equals("Kettle")){
+        } else if (type.equals("Kettle")) {
             this.type = ChipType.KETTLE;
         } else {
             this.type = ChipType.TORTILLA;
@@ -28,10 +28,6 @@ public class Chip {
         return price;
     }
 
-    @Override
-    public String toString() {
-        return "Chip: " + type + ", Price: $" + price;
-    }
 }
 
 
