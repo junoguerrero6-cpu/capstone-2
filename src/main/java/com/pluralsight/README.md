@@ -60,5 +60,19 @@ The order screen will display multiple menu options for the user to add to their
         - Confirming the order allows the user to see their order in detail and creates a receipt which is then saved to the Receipts folder.
         - Cancelling the order allows the user to return back to the home screen where they can create another order or exit the application.
 
+## Future Improvements
 
+The next phase of TAKE-A-BYTE will focus on reliability first, followed by new features.
+
+### Reliability and Usability
+- Validate input on all menus so that unexpected entries no longer crash the application
+- Record the selected chip type on the receipt
+- Accept drink names regardless of capitalization
+- Notify users when a drink or topping cannot be found
+- Format prices with two decimal places and list sides separately on receipts
+
+### New Features
+- Allow customers to edit or remove items before checkout
+- Offer customizable signature sandwiches
+- Replace the console menus with a graphical user interface
 

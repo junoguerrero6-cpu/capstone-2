@@ -5,7 +5,6 @@ import java.util.Scanner;
 
 public class Application {
     public Scanner scanner = new Scanner(System.in);
-    OrderFileManager OFM = new OrderFileManager();
 
     public void homeScreen() {
         int option;
@@ -172,6 +171,8 @@ public class Application {
     private void checkoutOrder(Order order) {
         System.out.println("Checkout");
         System.out.println("========");
+
+        OrderFileManager OFM = new OrderFileManager();
 
         int option;
         do {
